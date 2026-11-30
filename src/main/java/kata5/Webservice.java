@@ -16,12 +16,14 @@ import java.util.Map;
 public final class Webservice {
 	private final String id;
 	private final String host;
+	private final String serviceName;
 	private final int port;
 	private final String consul;
 
-	public Webservice(String id, String host, int port, String consul) {
+	public Webservice(String id, String host, String serviceName, int port, String consul) {
 		this.id = id;
 		this.host = host;
+		this.serviceName = serviceName;
 		this.port = port;
 		this.consul = consul;
 	}
@@ -105,7 +107,7 @@ public final class Webservice {
 	private String json() {
 		return new Gson().toJson(Map.of(
 				"ID", id,
-				"Name", "fibonacci_service_v1",
+				"Name", serviceName,
 				"Address", host(),
 				"Port", port,
 				"Check", Map.of(
